@@ -97,6 +97,7 @@ dependencies {
     compileOnly "maven.modrinth:ok-core:26.10.10.0"
     compileOnly fileTree(dir: 'lib', includes: ['*.jar'])
 
+    testImplementation 'junit:junit:4.13.2'
     compileOnly "com.github.song682:ModernDifficultyLocker:v1.3.2"
     implementation "com.github.song682:CatFrame:${project.cf_version}"
     implementation "com.github.song682:CatFrame-Compat:${project.cfc_version}"
@@ -212,6 +213,10 @@ if (project.enableUsingMysteriumLib.toBoolean()) {
 
 sourceCompatibility = targetCompatibility = "1.8"
 
+test {
+    workingDir = buildDir
+}
+
 tasks.withType(Jar).configureEach {
     compileJava.options.encoding = 'UTF-8'
     compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
@@ -222,6 +227,7 @@ allprojects {
     gradle.projectsEvaluated {
         tasks.withType(JavaCompile).tap {
             configureEach {
+                options.encoding = 'UTF-8'
                 options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
             }
         }

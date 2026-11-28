@@ -18,6 +18,7 @@ public class Config {
     public boolean lockDifficultyButton;
     public boolean filterNonCreatableWorldTypes;
     public boolean enableExampleExperiment;
+    public boolean enableExampleTab;
     public boolean enableDataPack;
     public boolean enableExperiment;
 
@@ -66,6 +67,11 @@ public class Config {
 
         enableExperiment = configFile.getBoolean("enableExperiment", "UI Management", false, "Set True to enable the experiment content screen");
         configFile.getCategory("ui management").get("enableExperiment").setLanguageKey("config.option.enableExperiment");
+
+        enableExampleTab = configFile.getBoolean("enableExampleTab", "UI Management", false,
+                "Enable the custom TabRegistry example tab for testing (requires restart, does not change world settings)");
+        configFile.getCategory("ui management").get("enableExampleTab").setLanguageKey("config.option.enableExampleTab");
+        configFile.getCategory("ui management").get("enableExampleTab").setRequiresMcRestart(true);
 
         // GameRule Editor category options
         configFile.getCategory("gamerule editor").setLanguageKey("config.button.GRE");

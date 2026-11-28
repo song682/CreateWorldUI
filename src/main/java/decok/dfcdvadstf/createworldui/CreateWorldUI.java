@@ -8,12 +8,15 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLInterModComms.IMCEvent;
 import cpw.mods.fml.common.event.FMLInterModComms.IMCMessage;
+import cpw.mods.fml.relauncher.Side;
 import decok.dfcdvadstf.createworldui.api.ExperimentApplier;
 import decok.dfcdvadstf.createworldui.api.IExperimentScreenUsage;
+import decok.dfcdvadstf.createworldui.api.tab.TabRegistry;
 import decok.dfcdvadstf.createworldui.experiment.ExampleExperiment;
 import decok.dfcdvadstf.createworldui.integrations.difficulty.DifficultyLocker;
 import decok.dfcdvadstf.createworldui.command.CommandGameRuleEditor;
 import decok.dfcdvadstf.createworldui.config.Config;
+import decok.dfcdvadstf.createworldui.ui.tab.ExampleTab;
 import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -45,6 +48,11 @@ public class CreateWorldUI {
         config = new Config(event.getSuggestedConfigurationFile());
         logger = event.getModLog();
         logger.info("Initializing CreateWorldUI Mod");
+
+        if (event.getSide() == Side.CLIENT && config.enableExampleTab) {
+            TabRegistry.registerTab(ExampleTab::new, Tags.MODID + ":example");
+            logger.info("Registered example tab through TabRegistry with priority {}", TabRegistry.DEFAULT_PRIORITY);
+        }
 
     }
 
