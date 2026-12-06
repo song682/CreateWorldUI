@@ -9,6 +9,8 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLInterModComms.IMCEvent;
 import cpw.mods.fml.common.event.FMLInterModComms.IMCMessage;
 import cpw.mods.fml.relauncher.Side;
+import decok.dfcdvadstf.catframe.resources.builtin.BuiltinPackDescriptor;
+import decok.dfcdvadstf.catframe.resources.builtin.BuiltinPackRegistry;
 import decok.dfcdvadstf.createworldui.api.ExperimentApplier;
 import decok.dfcdvadstf.createworldui.api.IExperimentScreenUsage;
 import decok.dfcdvadstf.createworldui.api.tab.TabRegistry;
@@ -40,6 +42,9 @@ public class CreateWorldUI {
 
     public static Config config;
     private static Logger logger = LogManager.getLogger(Tags.NAME);
+    private final BuiltinPackDescriptor CLEAR_VIEW = new BuiltinPackDescriptor(
+            "clear_view", "pack.clear_view",
+            "pack.clear_view.description", "CreateWorldUI");
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
@@ -54,6 +59,7 @@ public class CreateWorldUI {
             logger.info("Registered example tab through TabRegistry with priority {}", TabRegistry.DEFAULT_PRIORITY);
         }
 
+        if (Loader.isModLoaded("clearmybackground")) BuiltinPackRegistry.register(CLEAR_VIEW);
     }
 
     @EventHandler

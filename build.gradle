@@ -101,6 +101,7 @@ dependencies {
     compileOnly "com.github.song682:ModernDifficultyLocker:v1.3.2"
     implementation "com.github.song682:CatFrame:${project.cf_version}"
     implementation "com.github.song682:CatFrame-Compat:${project.cfc_version}"
+    implementation "com.github.song682:jar-utils:v0.0.4"
 }
 
 def dependenciesList = []

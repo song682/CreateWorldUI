@@ -1,5 +1,5 @@
 {
-  "package": "decok.dfcdvadstf.createworldui.mixin.middle",
+  "package": "decok.dfcdvadstf.createworldui.mixin",
   "plugin": "decok.dfcdvadstf.createworldui.mixin.CrWUIMixin",
   "compatibilityLevel": "JAVA_8",
   "refmap": "mixins.createworldui.refmap.json",

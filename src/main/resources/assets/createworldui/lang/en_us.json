@@ -117,5 +117,7 @@
   "selectWorld.experiments": "Experimental Settings",
   "selectWorld.experiments.info": "These settings are experimental. They may change or be removed at any time, and worlds using them might stop working.",
   "createworldui.experiments.empty": "No experimental features registered",
-  "selectWorld.dataPacks": "Data Packs"
+  "selectWorld.dataPacks": "Data Packs",
+  "pack.clear_view": "Semi-transparent Background Compatibility Pack",
+  "pack.clear_view.description": "Enable this for a consistent visual effect with modern transparent UIs."
 }

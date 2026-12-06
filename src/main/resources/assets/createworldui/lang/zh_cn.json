@@ -113,5 +113,7 @@
   "selectWorld.experiments": "实验性",
   "selectWorld.experiments.info": "这些设置是实验性的，可能随时更改或移除，使用它们的存档可能无法正常工作。",
   "createworldui.experiments.empty": "没有已注册的实验性内容",
-  "selectWorld.dataPacks": "数据包"
+  "selectWorld.dataPacks": "数据包",
+  "pack.clear_view": "半透明的背景兼容包",
+  "pack.clear_view.description": "启用此以获得统一的高版本透明界面的视觉效果。"
 }

@@ -4,7 +4,7 @@ import com.gtnewhorizon.gtnhmixins.builders.IMixins;
 import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
 public enum Mixins implements IMixins {
-    ACCESSOR(Side.CLIENT, "middle.access.IGuiCreateWorldAccessor"),
+    ACCESSOR(Side.CLIENT, "middle.access.IGuiCreateWorldAccess"),
 
     AUTO_TRANSFER_TO_CREATEWORLD(Side.CLIENT, "middle.MixinGuiSelectWorld"),
 
