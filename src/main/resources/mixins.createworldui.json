@@ -10,6 +10,7 @@
     "middle.MixinGuiSelectWorld",
     "middle.MixinIntegratedServer",
     "middle.MixinGuiOptions",
+    "middle.MixinResourcePackRepository",
     "access.IGuiCreateWorldAccess"
   ],
   "required": true,

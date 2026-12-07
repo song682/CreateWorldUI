@@ -88,6 +88,8 @@ dependencies {
     implementation('org.spongepowered:mixin:0.8.5') { transitive = false }
     annotationProcessor('org.spongepowered:mixin:0.8.5') { transitive = false }
 
+    testImplementation 'junit:junit:4.13.2'
+
     // Real examples
     // compile 'com.mod-buildcraft:buildcraft:6.0.8:dev'  // adds buildcraft to the dev env
     // compile 'com.googlecode.efficient-java-matrix-library:ejml:0.24' // adds ejml to the dev env
