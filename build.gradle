@@ -14,13 +14,13 @@ buildscript {
 }
 
 repositories {
-    maven
-    maven {
-        url 'https://maven.cleanroommc.com'
-    }
+    maven { url = 'https://maven.minecraftforge.net/' }
     maven {
         name = 'SpongePowered'
         url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+    maven {
+        url 'https://maven.cleanroommc.com'
     }
 }
 
