@@ -1,6 +1,5 @@
 package decok.dfcdvadstf.createworldui.ui.gamerule;
 
-import decok.dfcdvadstf.catframe.ui.ContentPanelRenderer;
 import decok.dfcdvadstf.catframe.ui.GuiGraphicsExtractor;
 import decok.dfcdvadstf.catframe.ui.Text;
 import decok.dfcdvadstf.catframe.ui.components.Button;
@@ -389,8 +388,8 @@ public abstract class AbstractScreenGameRuleEditor extends Screen {
         this.drawCenteredString(this.fontRendererObj, this.getTitle().getString(),
             this.width / 2, 15, 0xFFFFFF);
 
-        ContentPanelRenderer.drawHeaderSeparator(0, this.listTop - ContentPanelRenderer.SEPARATOR_HEIGHT, this.width);
-        ContentPanelRenderer.drawFooterSeparator(0, this.listBottom, this.width);
+        extractHeaderSeparator(GuiGraphicsExtractor.getInstance(), 0, this.listTop - SEPARATOR_HEIGHT, this.width);
+        extractFooterSeparator(GuiGraphicsExtractor.getInstance(), 0, this.listBottom, this.width);
 
         // Tooltip is driven per-entry via the nameLabel widget (WidgetTooltipHolder) and drawn deferred by CatFrame at end of frame
     }
@@ -726,12 +725,6 @@ public abstract class AbstractScreenGameRuleEditor extends Screen {
         }
 
         @Override
-        public void mouseClicked(int mouseX, int mouseY, int mouseButton) {
-            layoutWidgets();
-            toggle.mouseClicked(mouseX, mouseY, mouseButton);
-        }
-
-        @Override
         String getRuleName() {
             return ruleName;
         }
@@ -777,20 +770,6 @@ public abstract class AbstractScreenGameRuleEditor extends Screen {
             nameLabel.setColor((screen.isHighlightEnabled() && screen.isRuleModified(ruleName)) ? 0xFFFF55 : 0xFFFFFF);
             nameLabel.extractRenderState(GuiGraphicsExtractor.getInstance(), mouseX, mouseY, partialTicks);
             editBox.extractRenderState(GuiGraphicsExtractor.getInstance(), mouseX, mouseY, partialTicks);
-        }
-
-        @Override
-        public void mouseClicked(int mouseX, int mouseY, int mouseButton) {
-            layoutWidgets();
-            editBox.mouseClicked(mouseX, mouseY, mouseButton);
-        }
-
-        @Override
-        public void keyTyped(char typedChar, int keyCode) {
-            if (editBox.isFocused()) {
-                editBox.keyTyped(typedChar, keyCode);
-                screen.onValueRuleEdited(ruleName, editBox.getText());
-            }
         }
 
         @Override

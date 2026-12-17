@@ -548,10 +548,5 @@ public class DataPackScreen extends Screen {
             nameWidget.extractRenderState(GuiGraphicsExtractor.getInstance(), mouseX, mouseY, partialTicks);
             sourceWidget.extractRenderState(GuiGraphicsExtractor.getInstance(), mouseX, mouseY, partialTicks);
         }
-
-        @Override
-        public void mouseClicked(int mouseX, int mouseY, int mouseButton) {
-            handleEntryClick(this);
-        }
     }
 }

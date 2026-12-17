@@ -263,11 +263,5 @@ public class ExperimentScreen extends Screen {
             nameLabel.extractRenderState(GuiGraphicsExtractor.getInstance(), mouseX, mouseY, partialTicks);
             toggle.extractRenderState(GuiGraphicsExtractor.getInstance(), mouseX, mouseY, partialTicks);
         }
-
-        @Override
-        public void mouseClicked(int mouseX, int mouseY, int mouseButton) {
-            layoutWidgets();
-            toggle.mouseClicked(mouseX, mouseY, mouseButton);
-        }
     }
 }

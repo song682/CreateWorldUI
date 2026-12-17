@@ -12,10 +12,6 @@ import net.minecraft.client.resources.I18n;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * 通过 TabRegistry 工厂创建的自定义标签页示例；仅验证显示和输入，不修改世界设置。
- * 点击计数属于当前标签页实例，切换标签页时保留，宿主 initGui 重建时归零。
- */
 @SideOnly(Side.CLIENT)
 public class ExampleTab extends GridLayoutTab {
     private static final Logger LOGGER = LogManager.getLogger("CreateWorldUI/ExampleTab");

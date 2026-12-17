@@ -30,7 +30,7 @@ import org.spongepowered.asm.launch.MixinBootstrap;
         version = Tags.VERSION,
         guiFactory = "decok.dfcdvadstf.createworldui.ui.CreateWorldConfigUI",
         useMetadata = true,
-        dependencies = "required-after:catframe@[0.10.3,);required-after:catframe_compat@[0.0.9,)",
+        dependencies = "required-after:catframe@[0.11.1,);required-after:catframe_compat@[0.0.9,)",
         customProperties = {
                 @Mod.CustomProperty(k = "license", v = "MIT"),
                 @Mod.CustomProperty(k = "issueTrackerUrl", v = "https://github.com/song682/CreateWorldUI/issues"),
