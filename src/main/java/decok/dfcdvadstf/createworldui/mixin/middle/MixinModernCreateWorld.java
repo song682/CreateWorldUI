@@ -1,6 +1,5 @@
 package decok.dfcdvadstf.createworldui.mixin.middle;
 
-import decok.dfcdvadstf.catframe.ui.ContentPanelRenderer;
 import decok.dfcdvadstf.catframe.ui.GuiGraphicsExtractor;
 import decok.dfcdvadstf.catframe.ui.extended.adapter.GuiButtonAdapter;
 import decok.dfcdvadstf.catframe.ui.components.events.CatFrameInputScreen;
@@ -11,6 +10,7 @@ import decok.dfcdvadstf.catframe.ui.components.tab.TabNavigationBar;
 import decok.dfcdvadstf.catframe.ui.layouts.HeaderFooterLayout;
 import decok.dfcdvadstf.catframe.ui.layouts.HorizontalLayout;
 import decok.dfcdvadstf.catframe.ui.navigation.ScreenRectangle;
+import decok.dfcdvadstf.catframe.ui.screens.Screen;
 import decok.dfcdvadstf.createworldui.CreateWorldUI;
 import decok.dfcdvadstf.createworldui.integrations.difficulty.DifficultyApplier;
 import decok.dfcdvadstf.createworldui.api.TabScreenRoot;
@@ -245,13 +245,13 @@ public abstract class MixinModernCreateWorld extends GuiScreen implements CatFra
             int footerTop = this.height - modernWorldCreatingUI$mainLayout.getFooterHeight();
              // Header zone: the tab header background (26.1.2's TAB_HEADER_BACKGROUND_TEXTURE
             // tiled over the header)
-            ContentPanelRenderer.drawPanelBackground(0, 0, this.width, headerHeight);
+            Screen.extractContentPanel(GuiGraphicsExtractor.getInstance(), 0, 0, this.width, headerHeight);
             // Everything below the header darkened (26.1.2's renderDarkening covers from
             // below the header down to the screen bottom, footer zone included)
-            ContentPanelRenderer.drawPanelBackground(0, headerHeight, this.width, this.height - headerHeight);
+            Screen.extractContentPanel(GuiGraphicsExtractor.getInstance(), 0, headerHeight, this.width, this.height - headerHeight);
             // Footer separator: 2px tall, right above the footer top (26.1.2 render():
             // height - footerHeight - 2)
-            ContentPanelRenderer.drawFooterSeparator(0, footerTop - 2, this.width);
+            Screen.extractContentPanel(GuiGraphicsExtractor.getInstance(), 0, footerTop - 2, this.width, 2);
         }
 
         // Per-frame preparation of the current tab (dynamic states, tooltips, label
@@ -452,7 +452,7 @@ public abstract class MixinModernCreateWorld extends GuiScreen implements CatFra
         // Component-system dispatch: nav-bar switching + current tab content
         // (focus updated automatically)
         if (modernWorldCreatingUI$tabRoot != null) {
-            modernWorldCreatingUI$tabRoot.mouseClicked(mouseX, mouseY, mouseButton);
+            modernWorldCreatingUI$tabRoot.onMouseClicked(mouseX, mouseY, mouseButton);
         }
     }
 
