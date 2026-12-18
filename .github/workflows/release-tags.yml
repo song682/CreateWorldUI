@@ -1,11 +1,11 @@
 name: Auto Release
 
 on:
-  workflow_dispatch:   # 手动触发
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - 'src/main/java/**/Tags.java'   # 当 Tags.java 改动时自动触发
+      - 'src/main/java/**/Tags.java'
 
 permissions:
   contents: write
