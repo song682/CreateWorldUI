@@ -16,5 +16,4 @@ jobs:
     with:
       mod_archives_name: 'CreateWorldUI'
       mc_version: '1.7.10'
-      modrinth-project: ${{ secrets.MODRINTH_PROJECT_ID }}
     secrets: inherit
